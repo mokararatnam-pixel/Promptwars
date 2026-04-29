@@ -160,10 +160,12 @@ document.addEventListener('DOMContentLoaded', () => {
             li.innerHTML = `
                 <div class="step-dot"></div>
                 <div class="step-info">
-                    <span class="step-date">${step.date}</span>
-                    <h3 class="step-title-small">${step.title}</h3>
+                    <span class="step-date"></span>
+                    <h3 class="step-title-small"></h3>
                 </div>
             `;
+            li.querySelector('.step-date').textContent = step.date;
+            li.querySelector('.step-title-small').textContent = step.title;
             
             li.addEventListener('click', () => selectStep(index));
             li.addEventListener('keydown', (e) => {
@@ -447,9 +449,22 @@ document.addEventListener('DOMContentLoaded', () => {
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
         try {
+            // Generate Google reCAPTCHA v3 token for bot protection
+            let recaptchaToken = '';
+            if (typeof grecaptcha !== 'undefined') {
+                try {
+                    recaptchaToken = await grecaptcha.execute('G-PLACEHOLDER', { action: 'homepage' });
+                } catch (e) {
+                    console.warn("reCAPTCHA execution failed:", e);
+                }
+            }
+
             const response = await fetch('/api/chat', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'X-Recaptcha-Token': recaptchaToken
+                },
                 body: JSON.stringify({ message: text })
             });
 
