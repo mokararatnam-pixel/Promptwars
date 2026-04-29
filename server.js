@@ -14,7 +14,7 @@ const validator = require('validator');
 // --- Google Cloud Profiler Setup (Production only) ---
 if (process.env.NODE_ENV === 'production') {
     require('@google-cloud/profiler').start({
-        projectId: process.env.GOOGLE_CLOUD_PROJECT || 'election-process-494307',
+        projectId: process.env.GOOGLE_CLOUD_PROJECT || 'pure-hydra-494813-d7',
         serviceContext: {
             service: 'election-process-assistant',
             version: '1.0.0',
@@ -64,7 +64,7 @@ let vertexAI;
 let generativeModel;
 
 try {
-    const project = process.env.GOOGLE_CLOUD_PROJECT || 'election-process-494307';
+    const project = process.env.GOOGLE_CLOUD_PROJECT || 'pure-hydra-494813-d7';
     const location = process.env.GOOGLE_CLOUD_LOCATION || 'us-central1';
 
     vertexAI = new VertexAI({ project: project, location: location });
